@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Todo</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Edit Todo</h1>
+    <form th:action="@{/update/{id}(id=${todo.id})}" method="post" th:object="${todo}">
+        <label>Title:</label>
+        <input type="text" th:field="*{title}" required>
+
+        <label>Description:</label>
+        <textarea th:field="*{description}" required></textarea>
+
+        <label>Status:</label>
+        <select th:field="*{status}">
+            <option value="PENDING" th:selected="${todo.status.name() == 'PENDING'}">Pending</option>
+            <option value="DONE" th:selected="${todo.status.name() == 'DONE'}">Done</option>
+        </select>
+
+        <button type="submit">Update Todo</button>
+    </form>
+</div>
+</body>
+</html>

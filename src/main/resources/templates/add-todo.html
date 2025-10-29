@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Todo</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Add Todo</h1>
+    <form th:action="@{/add}" method="post" th:object="${todo}">
+        <label>Title:</label>
+        <input type="text" th:field="*{title}" required>
+
+        <label>Description:</label>
+        <textarea th:field="*{description}" required></textarea>
+
+        <label>Status:</label>
+        <select th:field="*{status}">
+            <option value="PENDING">Pending</option>
+            <option value="DONE">Done</option>
+        </select>
+
+        <button type="submit">Add Todo</button>
+    </form>
+</div>
+</body>
+</html>

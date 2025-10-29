@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Todo List</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Todo List</h1>
+    <a href="/add" class="add-todo-btn">+ ADD TODO</a>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th>Updated At</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="todo : ${todos}">
+            <td th:text="${todo.id}"></td>
+            <td th:text="${todo.title}"></td>
+            <td th:text="${todo.description}"></td>
+
+            <!-- Status color based on condition -->
+            <td th:text="${todo.status}"
+                th:classappend="${todo.status.name() == 'DONE'} ? 'status-done' : 'status-pending'"></td>
+
+            <td th:text="${#temporals.format(todo.createdAt, 'dd-MM-yyyy HH:mm:ss a')}"></td>
+            <td th:text="${#temporals.format(todo.updatedAt, 'dd-MM-yyyy HH:mm:ss a')}"></td>
+            <td class="action-icons">
+                <a th:href="@{/edit/{id}(id=${todo.id})}" class="edit-btn">EDIT</a> |
+                <a th:href="@{/delete/{id}(id=${todo.id})}" class="delete-btn">DELETE</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,162 @@
+/* ===== Base Layout ===== */
+body {
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f8fbff, #e3f2fd);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 60px auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    padding: 40px;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    text-align: center;
+    color: #222;
+    font-size: 2.2em;
+    margin-bottom: 25px;
+}
+
+/* ===== Buttons ===== */
+.add-btn,
+.save-btn,
+.back-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #1976d2, #42a5f5);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+.add-btn:hover,
+.save-btn:hover,
+.back-btn:hover {
+    background: linear-gradient(90deg, #0d47a1, #2196f3);
+    transform: translateY(-2px);
+}
+
+/* ===== Table ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #1565c0;
+    color: white;
+    text-transform: uppercase;
+    padding: 14px;
+    font-size: 14px;
+}
+
+td {
+    padding: 14px;
+    text-align: center;
+    font-size: 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+tr:hover {
+    background: #f1f8ff;
+}
+
+/* ===== Status ===== */
+.status-done {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+.status-pending {
+    color: #c62828;
+    font-weight: bold;
+}
+
+/* ===== Action Buttons ===== */
+.action-btn {
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.edit-btn {
+    color: #ff9800;
+}
+
+.edit-btn:hover {
+    color: #e65100;
+}
+
+.delete-btn {
+    color: #f44336;
+}
+
+.delete-btn:hover {
+    color: #b71c1c;
+}
+
+/* ===== Form Styling ===== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #333;
+}
+
+input[type="text"],
+textarea,
+select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: border 0.3s;
+}
+
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+    border: 1px solid #1976d2;
+    outline: none;
+    box-shadow: 0 0 6px rgba(25,118,210,0.3);
+}
+
+button {
+    align-self: flex-start;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+    th, td {
+        font-size: 13px;
+        padding: 10px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+}
